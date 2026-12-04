@@ -105,3 +105,18 @@ table{width:100%;border-collapse:collapse;text-align:left}th{font:12px 'Geist Mo
 .architecture-slide .consumer-grid>div{padding-top:23px}
 .architecture-slide .consumer-grid h3{font-size:36px;margin-top:17px}
 .architecture-slide .consumer-grid p{font-size:28px;line-height:1.45;margin-top:18px}
+
+/* Opening joke: original comic panels, then the same scene with AI added. */
+.meme-slide header h2{font-size:78px;line-height:1.08;letter-spacing:-3.5px;margin-top:12px}
+.meme-original .meme-scene{position:absolute;left:187px;right:187px;top:185px;bottom:110px;display:flex;align-items:center;justify-content:center}
+.meme-scene>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 25px #0003)}
+.meme-equation{position:absolute;left:72px;right:72px;top:228px;bottom:150px;display:grid;grid-template-columns:1fr 55px 1fr 55px 1fr;gap:20px;align-items:center}
+.meme-equation>img{width:100%;aspect-ratio:1;object-fit:cover;filter:drop-shadow(0 16px 25px #0003)}
+.meme-operator{font-size:76px;font-weight:300;color:var(--muted);text-align:center;line-height:1}
+.meme-ai-clip{display:block;width:100%;aspect-ratio:1;line-height:0;filter:drop-shadow(0 12px 18px #0004)}
+.meme-ai-clip>img{display:block;width:100%;height:100%;object-fit:cover;object-position:65% center;border:1px solid var(--line)}
+.slide-brand{position:absolute;left:72px;bottom:27px;width:125px;height:26px;object-fit:contain;z-index:3;opacity:.5}
+.thanks-speaker .thanks-role{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.thanks-role>img{width:106px;height:23px;object-fit:contain}
+.speaker .speaker-role{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.speaker-role>img{width:106px;height:23px;object-fit:contain}
