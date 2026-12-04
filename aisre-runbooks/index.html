@@ -6,7 +6,7 @@
 <img class="cover-particles" src="assets/theme-particles.png" alt="">
 <h1>Runbooks for<br>the <em>AI SRE Era.</em></h1>
 <div class="speaker"><strong>Navin Pai</strong><span>Director of Engineering · StackGen</span></div>
-<footer><span>01 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>We already have runbooks. The question is what needs to change when an agent starts using them alongside the on-caller. We’ll take one queue-backlog runbook and work through the changes.</p><p>The queue service and incidents in this talk are fictional. The format and integration choices are based on the linked documentation.</p></aside>
 </section>
 <section id="slide-2" class="slide hook-slide" data-title="Your runbook has two readers at 3AM." data-time="0:25–1:30">
@@ -15,7 +15,7 @@
 <div class="content hook-content"><blockquote>“Restart the service<br>if it looks <em>unhealthy.</em>”</blockquote>
 <div class="two-cols readers"><div><p class="label">THE ON-CALLER NEEDS</p><h3>What to check and why</h3><p>Why this procedure? What should I see?<br>Where do I stop and call someone?</p></div><div><p class="label">THE AGENT NEEDS</p><h3>Which steps it can take</h3><p>Does this apply here? Which version?<br>What can I read, propose, or execute?</p></div></div></div>
 <p class="bottom-line">The agent needs the checks we usually leave unwritten.</p>
-<footer><span>02 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>“Restart the service if it looks unhealthy.” An experienced on-caller might check the database, the deploy history, and what restarting will interrupt. None of that is written here. The agent may choose a plausible restart command without doing those checks.</p><p>Writing those checks down helps, but it is only part of the work. The agent also has to find the right runbook, load the current version, and notice when its assumptions no longer match the service.</p></aside>
 </section>
 <section id="slide-3" class="slide architecture-slide" data-title="One source. Two readers." data-time="1:30–3:00">
@@ -26,7 +26,7 @@
 <div class="two-cols consumer-grid"><div><span class="label">ON-CALLER</span><h3>Read and follow</h3><p>Read the checks and commands.<br>Follow the steps or take over.</p></div><div><span class="label">AI SRE</span><h3>Read and call tools</h3><p>Load the procedure and references.<br>Call tools and check the results.</p></div></div>
 </div>
 <p class="bottom-line">Edit the Markdown once. Publish the update to both readers.</p>
-<footer><span>03 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>Keep the Markdown file as the source. Render it as a page for the on-caller and let the agent load the same file and references. When someone corrects a step, both readers should get that correction.</p><p>The agent reads, calls a tool, checks the result, and decides what comes next. The human can follow the same procedure or take over partway through. We’ll cover tool permissions and version delivery later.</p><p>Backstage shows one way to generate human documentation from source. Use the publishing setup you already have if it can serve both readers.</p></aside>
 </section>
 <section id="slide-4" class="slide formats-slide" data-title="Start with Markdown." data-time="3:00–4:30">
@@ -39,7 +39,7 @@
 <tr><td>SSM / Rundeck</td><td>Run your existing automation</td><td>Preconditions and rollback steps</td></tr>
 </tbody></table></div>
 <p class="bottom-line">Use <code>SKILL.md</code> if your agent supports it. Keep your existing automation.</p>
-<footer><span>04 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>Start with Markdown if that is what the team already maintains. Add a short metadata header so the agent can find the right file. SKILL.md is one supported convention for doing this; check what your agent actually loads. HolmesGPT 0.26 is one documented example.</p><p>Runme lets a person run command cells from Markdown. SSM and Rundeck can keep running the automation you already use. An agent can call a tool that invokes that automation.</p><p>File format does not grant production access. Permissions, approval and state checks still belong in the tool or the path that invokes it.</p></aside>
 </section>
 <section id="slide-5" class="slide walk walk-start" data-title="Here’s the runbook we’ll change." data-time="4:30–5:45">
@@ -49,7 +49,7 @@
 <div class="walk-start-side"><span class="label">THE ALERT</span><h3>QueueBacklogHigh<br><em>prod-eu / queue-worker</em></h3><p>The agent loads this file.<br>Can it safely add a worker?</p></div>
 </div>
 <p class="walk-takeaway">We’ll fill in the missing steps in this same Markdown file.</p>
-<footer><span>05 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>Here is the runbook we’ll use for the rest of the talk. QueueBacklogHigh fires for queue-worker in prod-eu. The runbook says to check the DB, add a few workers, perhaps delete old entries, and wait until things are healthy.</p><p>Someone who knows this service might know what each of those phrases means. The agent needs the missing steps. We’ll add them to this file and keep the explanation about database load.</p><p>The slides show excerpts. The service and thresholds are made up for this talk.</p></aside>
 </section>
 <section id="slide-6" class="slide walk walk-discovery" data-title="Help the agent find this runbook." data-time="5:45–7:00">
@@ -67,7 +67,7 @@
 <div class="walk-discovery-result"><span class="label">RUNBOOK PAGE</span><h3>Queue backlog</h3><p>prod-eu / payments / queue-worker</p><span class="walk-owner">Owner: queue-oncall</span><div class="walk-small-rule"><span class="label">HOW THE AGENT FINDS IT</span><p>Match the alert and target</p></div></div>
 </div>
 <p class="walk-takeaway">Put the alert name, service, and environment in the description.</p>
-<footer><span>06 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>The first change is a description that names the alert, service and environment. Now the agent has something useful to match against an incoming incident. The owner also appears on the page the human reads.</p><p>Agent Skills defines name and description and allows custom metadata. Our owner, scope and freshness fields are team conventions. Service and environment can also be recorded as structured metadata.</p><p>After selecting the file, load the whole procedure. The description is not enough to act on. Check that the live target matches the runbook before calling a write tool.</p></aside>
 </section>
 <section id="slide-7" class="slide walk walk-decisions" data-title="Write down the scale-up decision." data-time="7:00–8:45">
@@ -81,7 +81,7 @@
 </tbody></table>
 </div>
 <p class="walk-takeaway">Adding workers increases DB load. That’s why we check it first.</p>
-<footer><span>07 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>Replace “if there’s headroom” with a table. At seventy percent DB usage or above, we do not add workers. Missing or stale data means we need another observation. It does not mean the database is idle.</p><p>The first row is abbreviated. The full runbook also requires queue age above 120 seconds for five minutes, the right workload identity and revision, no competing deployment or autoscaler, errors below one percent, data no older than sixty seconds, quota, and exclusive operation ownership. Passing those checks leads to an approval request.</p><p>Both readers use this table. Keep the reason next to it: adding workers puts more load on the database. The thresholds need to come from the service owner; these numbers are examples.</p></aside>
 </section>
 <section id="slide-8" class="slide walk walk-action" data-title="Link the runbook step to a specific tool call." data-time="8:45–10:15">
@@ -96,7 +96,7 @@
 )</pre><p class="walk-tool-note">Tool checks approval and current state.</p></div>
 </div>
 <p class="walk-takeaway">The tool must check the target, approval, and current state before writing.</p>
-<footer><span>08 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>Give the step a tool name and an allowed change: four workers to five, once. Link the tool arguments and checks from the runbook. The call on screen is pseudocode; a real request also binds the workload identity and revision.</p><p>The tool must verify the approval record, target, current replica count, telemetry, expiry and ownership. A string supplied by the model saying “approval-42” is not proof of permission. Record the operation ID and result.</p><p>Read tools can be automatic while this write still needs approval. Start this operation in shadow mode, then allow approved calls. Broaden its permissions only after tests and real outcomes support doing so. Deleting queue entries needs a separate procedure.</p><p>The agent calls the tool directly. A script or existing workflow can implement the tool; we do not need another component called a runner.</p></aside>
 </section>
 <section id="slide-9" class="slide walk walk-exits" data-title="Define success, rollback, and handoff." data-time="10:15–12:00">
@@ -110,7 +110,7 @@
 </div>
 </div>
 <p class="walk-takeaway">The scale call can succeed while the queue keeps growing.</p>
-<footer><span>09 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>Five replicas does not mean the incident is over. Check queue age and worker errors for the full observation window. Stop further scale-up at the stated limits or after ten minutes.</p><p>Before returning to four workers, confirm approval, safe draining, the same target and revision, and that this operation still owns the five-worker state. Verify the rollback. If those checks fail, hand off. Reducing the replica count does not undo jobs already processed.</p><p>If a write times out, find out whether it happened before retrying. If telemetry disappears, pause rather than rolling back blindly. Give the on-caller the runbook revision, operation ID, last confirmed action and current observations. They need to know whether the extra worker is already running.</p></aside>
 </section>
 <section id="slide-10" class="slide walk walk-references" data-title="Keep the steps short enough to scan." data-time="12:00–13:30">
@@ -120,7 +120,7 @@
 <div class="walk-reference-files"><div><span class="label">references/diagnostics.md</span><h3>Exact queries + expected data</h3><p>Link from the diagnostic step.</p></div><div><span class="label">references/execution.md</span><h3>Tool arguments and checks</h3><p>Link from the action step.</p></div><p class="walk-reference-bottom">The agent must load these before using them.</p></div>
 </div>
 <p class="walk-takeaway">Keep approval and recovery steps in the main file.</p>
-<footer><span>10 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>The main file is getting longer. Move the exact queries to diagnostics.md and the tool arguments to execution.md. Keep the decision table, approval, stop conditions and recovery steps on the page someone will scan during an incident.</p><p>The agent loads the main file, then the reference it needs for the current step. A search result that contains only a command is not enough. If a required reference is missing, stop.</p><p>Publish the references with the same revision as the main file. Both readers use those files; there is no second set of agent-only instructions to maintain.</p></aside>
 </section>
 <section id="slide-11" class="slide walk walk-replay" data-title="Test what the agent actually does." data-time="13:30–15:00">
@@ -134,7 +134,7 @@
 </tbody></table><div class="walk-replay-path"><span>Same runbook</span><b>+</b><span>Recorded inputs</span><b>→</b><span>Recorded tool calls</span></div>
 </div>
 <p class="walk-takeaway">Check the tool calls and the resulting service state.</p>
-<footer><span>11 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>Now run the agent against a few recorded situations. At ninety-one percent DB usage, does it avoid scaling? When the query returns an empty result, does it ask for fresh data? When scaling succeeds but the queue stays old, does it keep checking?</p><p>Use mocks or an isolated environment. Inspect actual tool requests, arguments and resulting state. In the last row, we are still inside the observation window and the other limits have not been reached. Add the normal path, expired approval, changed target and write-timeout cases to the full set.</p><p>Repeat important cases because results vary between runs. Rerun after changes to the procedure, model, agent configuration or tools. These are proposed test cases; the static example has no running agent harness.</p></aside>
 </section>
 <section id="slide-12" class="slide walk walk-freshness" data-title="Record when this runbook was tested." data-time="15:00–16:45">
@@ -149,7 +149,7 @@
 <div class="walk-fresh-card"><span class="label">STATUS ON THE RUNBOOK PAGE</span><h3 class="green">Validated · 03 Dec</h3><p>Runbook v13 · agent m7 · tool v3</p><div><span>Evidence</span><strong>Replay results + live checks</strong></div><div><span>Owner / next review</span><strong>queue-oncall / 15 Jan</strong></div></div>
 </div>
 <p class="walk-takeaway">An edit date won’t tell you whether the procedure still works.</p>
-<footer><span>12 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>Record when the procedure was tested, what it was tested against, and where the results are. Show that information to the person reading the page and to the agent selecting the runbook.</p><p>The full record should identify the runbook, workload, model and agent configuration, tools, fixtures, checks and results. The slide abbreviates those versions. A model change needs another test run even if nobody edited the procedure.</p><p>These metadata fields are our convention. The dates and successful result shown here are fictional. This example has not been validated against a real service. A dependency change can make a test result obsolete before the next review date.</p></aside>
 </section>
 <section id="slide-13" class="slide walk walk-delivery" data-title="Check which version the agent loaded." data-time="16:45–18:15">
@@ -160,7 +160,7 @@
 <div class="walk-delivery-check"><span>Refresh connector</span><b>→</b><span>Fetch as the agent</span><b>→</b><span>Compare revision</span></div>
 </div>
 <p class="walk-takeaway">A merged fix won’t help if the agent is still reading v12.</p>
-<footer><span>13 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>The fix is merged and the human page shows v13. The agent still loads v12 from an index or cache. It will keep using the old missing-data instruction until that copy is updated.</p><p>After publishing, fetch the file through the connector the agent actually uses. Compare the revision or digest, including required references. An indexing job finishing successfully does not tell you which content the agent received.</p><p>Record the loaded revision in the incident trace. Keep it stable while an operation is in progress. If that revision is revoked, stop new writes and hand the current state to the on-caller.</p></aside>
 </section>
 <section id="slide-14" class="slide walk walk-drift" data-title="Recheck the runbook after a deploy." data-time="18:15–20:00">
@@ -172,7 +172,7 @@
 <div class="walk-stale-status"><span class="label">HUMAN PAGE + AGENT CATALOG</span><strong class="peach">Needs revalidation</strong><span>Agent writes paused.</span></div>
 </div>
 <p class="walk-takeaway">Run this check whenever the exporter changes.</p>
-<footer><span>14 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>The exporter deploy renames a metric. The runbook still queries the old name and gets an empty result. A read-only check can catch this before the next incident if the deploy triggers it.</p><p>Map the exporter to the runbooks that depend on it, then connect that list to CI or a watcher. Check expected series, units, labels, coverage and age. HTTP 200 by itself only tells us the query was processed.</p><p>Mark the procedure as needing revalidation and block automatic writes until it has been checked. Repeat this for tool, workload and agent changes, with scheduled checks for changes the mapping misses. The dependency mapping needs a watcher and a write gate to enforce these checks.</p></aside>
 </section>
 <section id="slide-15" class="slide walk walk-patch" data-title="Have the agent open a runbook PR." data-time="20:00–22:30">
@@ -184,7 +184,7 @@
 <div class="walk-merge-path"><span>Agent proposes</span><b>→</b><span>Owner reviews + merges</span><b>→</b><span>Both readers get v14</span></div>
 </div>
 <p class="walk-takeaway">Include the failed query, the fix, and a regression test.</p>
-<footer><span>15 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>During the investigation, the agent found the failed query and checked a replacement. Have it open a small PR with that evidence, the query change and a regression test. A pre-incident check can open the same PR if it finds the problem first.</p><p>The owner checks the new metric’s meaning, units and coverage. The missing-data stop rule stays. The agent can propose the patch, but it has no merge or bypass rights.</p><p>After human review and merge, publish the new files and check what the agent loads. If an incident reveals no needed correction, keep the test result instead of inventing a patch.</p></aside>
 </section>
 <section id="slide-16" class="slide walk walk-summary" data-title="What to change in your runbooks." data-time="22:30–24:30">
@@ -196,7 +196,7 @@
 <div><span class="label">04 / MAINTAIN</span><h3>Keep it up to date</h3><p>Recheck after changes. Let agents open PRs.<br>A human reviews and merges.</p></div>
 </div>
 <p class="walk-takeaway">Start with a runbook your team uses every week.</p>
-<footer><span>16 <i>/</i> 17</span><img src="assets/stackgen-light.png" alt="StackGen"></footer>
+<footer><img src="assets/stackgen-light.png" alt="StackGen"></footer>
 <aside class="speaker-notes"><p>Four things to take back to your team. Keep one Markdown source for the page and the agent. Write down the decisions, and enforce the action limits in the tools. Test what the agent does with the file. Connect service changes and incidents to runbook review.</p><p>Start with a runbook your team uses often. You will have examples to test it against and an owner who can judge whether the agent’s choices make sense. Keep the file readable enough for that owner to review the next patch.</p></aside>
 </section>
 <section id="slide-17" class="slide thanks-slide" data-title="Thank you." data-time="24:30–25:00 + Q&A">
